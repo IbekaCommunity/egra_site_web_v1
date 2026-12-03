@@ -52,15 +52,15 @@ export const fr = {
     },
   },
   hero: {
-    eyebrow: "Bienvenue à EGRA International School",
-    titleStart: "Une éducation bilingue",
-    titleHighlight: "pour un avenir sans frontières",
+    eyebrow: "",
+    titleStart: "EGRA INTERNATIONAL SCHOOL",
+    titleHighlight: "Un avenir sans frontières",
     description:
-      "Du préscolaire au secondaire, nous formons des élèves curieux, confiants et ouverts sur le monde, en français et en anglais, sans jamais oublier leurs racines.",
+      "Le nouveau centre d'excellence académique et d'apprentissage global de Lubumbashi. Ouvrant ses portes en septembre 2025, notre école allie le prestigieux programme international de Cambridge à une approche bilingue, favorisant un environnement dynamique et inclusif. Nous nous engageons à former les leaders de demain grâce à l'innovation, l'intégrité et la passion pour l'apprentissage tout au long de la vie.",
     enroll: "Pré-inscrire mon enfant",
     discover: "Découvrir l'école",
     stats: [
-      { value: "2", label: "langues d'enseignement" },
+      { value: "1", label: "langue d'enseignement" },
       { value: "3", label: "cycles, du préscolaire au secondaire" },
       { value: "100%", label: "d'attention à chaque élève" },
     ],
@@ -90,11 +90,11 @@ export const fr = {
   },
   bilingual: {
     eyebrow: "Think Global, Learn Local",
-    title: "Deux langues, une seule ambition",
+    title: "Construire le future de vos enfants, notre ambition",
     description:
-      "Chez EGRA, le français et l'anglais se vivent au quotidien : en classe, dans la cour et lors de nos événements. Nos élèves gagnent l'aisance nécessaire pour étudier et réussir partout dans le monde, tout en restant fiers de leur culture.",
+      "Au sein de EGRA INTERNATIONAL SCHOOL, l'anglais se vit au quotidien : en classe, dans la cour et lors de nos événements. Nos élèves gagnent l'aisance nécessaire pour étudier et réussir partout dans le monde, tout en restant fiers de leur culture.",
     points: [
-      "Enseignement en français et en anglais dès le préscolaire",
+      "Enseignement en anglais dès le préscolaire",
       "Ouverture culturelle et valeurs africaines célébrées",
       "Préparation aux études internationales",
     ],
@@ -295,7 +295,7 @@ export const fr = {
         "Des espaces pensés pour le bien-être et la réussite des élèves, du préscolaire au secondaire.",
       items: [
         { title: "Salles de classe lumineuses", desc: "Des classes spacieuses et équipées, à effectifs maîtrisés." },
-        { title: "Bibliothèque bilingue", desc: "Des livres en français et en anglais pour le plaisir de lire." },
+        { title: "Bibliothèque", desc: "Des livres en anglais non seulement pour le plaisir de lire mais egalement pour aider nos élèves à apprendre à écrire correctement." },
         { title: "Laboratoire de sciences", desc: "Pour expérimenter, observer et comprendre le monde." },
         { title: "Salle informatique", desc: "Initiation au numérique et outils pour les projets." },
         { title: "Espaces sportifs", desc: "Terrain et cour pour bouger, jouer et se dépasser." },
@@ -323,11 +323,11 @@ export const fr = {
   programsPage: {
     metaTitle: "Nos formations",
     metaDescription:
-      "Préscolaire, primaire et secondaire : découvrez le parcours bilingue d'EGRA International School, de 3 à 18 ans.",
+      "Préscolaire, primaire et secondaire : découvrez le parcours scolaire d'EGRA International School, de 3 à 18 ans.",
     eyebrow: "Nos formations",
-    title: "Un parcours bilingue, de la petite section au baccalauréat",
+    title: "Plus qu'un simple parcours scolaire, de la petite section au baccalauréat",
     subtitle:
-      "À chaque âge son rythme : nous accompagnons vos enfants pas à pas, en français et en anglais, vers l'autonomie et la réussite.",
+      "À chaque âge son rythme : nous accompagnons vos enfants pas à pas, en anglais, vers l'autonomie et la réussite.",
     highlightsLabel: "Les points forts",
     subjectsLabel: "Matières et activités",
     cycles: [
@@ -374,14 +374,14 @@ export const fr = {
           "Accompagnement à l'orientation et rencontres avec des professionnels",
           "Clubs, débats et compétitions pour se dépasser",
         ],
-        subjects: ["Français", "Anglais", "Mathématiques", "Physique-chimie", "SVT", "Histoire-géographie", "Philosophie", "Informatique", "EPS"],
+        subjects: ["Français", "Anglais", "Mathématiques", "Physique-chimie", "SVT", "Histoire-géographie", "Informatique", "EPS"],
       },
     ],
     approach: {
       eyebrow: "Notre pédagogie",
       title: "Comment nous enseignons",
       items: [
-        { title: "Deux langues, un seul parcours", desc: "Le français et l'anglais sont des langues d'apprentissage, pas seulement des matières." },
+        { title: "Un seul parcours", desc: "L'anglais est la seule langue d'apprentissage au sein de notre etablissement scolaire." },
         { title: "Chaque élève compte", desc: "Des classes à taille humaine pour un suivi personnalisé." },
         { title: "Apprendre en faisant", desc: "Projets, expériences et travail en équipe rendent les savoirs concrets." },
         { title: "Main dans la main avec les familles", desc: "Un dialogue régulier entre l'école et les parents." },
@@ -553,6 +553,7 @@ export const fr = {
         idType:"Type de carte d'identité",
         idNumber:"Numéro de carte d'identité",
         position:"Poste recherché",
+        jobNumber:"Numéro de l'offre d'emploi",
         resumeProfessionalFr:"Résumé professionel en Français",
         resumeProfessionalEn:"Résumé professionel en Anglais",
         photo:"Photo de profil",
@@ -563,6 +564,15 @@ export const fr = {
         next:"Suivant",
         politic:"En cliquant sur « Envoyer », vous confirmez que les informations fournies sont exactes."
       },
+      howtoapply:{
+        how:"How to apply",
+        fillCredentials:"Renseignez vos coordonnées",
+        credentialDetails:"nom complet, email valide et numéro de téléphone joignable."
+      },
+    },
+    offers:{
+      openOffers:"Offres en cours",
+      closedOffers:"Offres termine;és"
     },
   },
 

@@ -9,6 +9,8 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
-export const startInstance = createStart(() => ({
-   
-}));
+
+
+  export const startInstance = createStart(() => ({
+    // requestMiddleware: [csrfMiddleware],
+  }))

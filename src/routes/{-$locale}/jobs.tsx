@@ -3,7 +3,30 @@ import PageHero from '#/components/page-hero';
 import { useT } from '#/hooks/use-locale';
 import { getDictionary, langFromParam } from '#/lib/i18n';
 import { createFileRoute, Link, Outlet, useMatchRoute } from '@tanstack/react-router';
-import { JOBS, type Job, type JobStatus } from './jobs-data';
+// import { JOBS, type Job, type JobStatus } from './jobs-data';
+
+
+type JobStatus = 'open' | 'closed';
+
+type Job = {
+  id: string;
+  title: string;
+  jobNumber:string;
+  position:string;
+  category: string;
+  location: string;
+  contract: string;
+  status: JobStatus;
+  postedAt: string;
+  deadline: string;
+  summary: string;
+  description: string;
+  requirements: string[];
+  responsibilities: string[];
+  created_at:string;
+  salary?: string;
+};
+
 
 // ---------- Route ----------
 export const Route = createFileRoute('/{-$locale}/jobs')({
@@ -20,9 +43,20 @@ export const Route = createFileRoute('/{-$locale}/jobs')({
     };
   },
   loader: async () => {
+    const getJobs  = await fetch(`http://localhost/mon-app/school_api/v.1/site-web/jobs/jb.php`,{method:"GET"});
+    if(!getJobs.ok) return;
+
+    const dataJobs = await getJobs.json();
+    const JOBS = dataJobs.jobs;
+    // console.log(dataJobs.jobs);
+    
+    const lesjobes = JOBS.filter((j)=>j.status === 'open' || j.status ==='closed');
+    // console.log('Les jobs sans droaft',lesjobes);
     const openJobs = JOBS.filter((j) => j.status === 'open').length;
-    const closedJobs = JOBS.filter((j) => j.status === 'closed').length;
-    return { jobs: JOBS, openJobs, closedJobs };
+    const closedJobs = JOBS.filter((j) => j.status === 'closed').length; 
+    
+    return { jobs: lesjobes, openJobs, closedJobs };
+
   },
   component: JobsPage,
 });
@@ -141,7 +175,7 @@ function JobsList() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                {list.map((job) => (
+                {list.slice(0,20).map((job) => (
                   <JobCard key={job.id} job={job} />
                 ))}
               </div>
@@ -160,7 +194,7 @@ function JobCard({ job }: { job: Job }) {
     <article className="flex h-full flex-col rounded-2xl border bg-card p-5 shadow-sm transition-colors hover:border-primary/40">
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-md bg-primary/10 px-2 py-0.5 font-mono text-xs font-semibold text-primary">
-          {job.id}
+          {job.jobNumber}
         </span>
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
@@ -189,13 +223,13 @@ function JobCard({ job }: { job: Job }) {
       <div className="mt-5 flex gap-2">
         <Link
           to="/{-$locale}/jobs/$jobId"
-          params={{ locale: undefined, jobId: job.id }}
+          params={{ locale: undefined, jobId: job.jobNumber }}
           className="inline-flex h-8 flex-1 items-center justify-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90"
         >
           Voir plus
         </Link>
         <a
-          href={`/api/jobs/${encodeURIComponent(job.id)}/pdf`}
+          href={`/api/jobs/${encodeURIComponent(job.jobNumber)}/pdf`}
           target="_blank"
           rel="noopener noreferrer"
           download

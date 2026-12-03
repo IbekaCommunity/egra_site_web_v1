@@ -22,14 +22,14 @@ export default function Hero() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pt-14 pb-20 md:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-20 lg:pb-28">
         <div className="space-y-7">
-          <motion.p
+          {/* <motion.p
             initial={{ y: 12 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.6, ease: EASE }}
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-wider text-[oklch(0.85_0.08_240)] uppercase"
           >
              {t.hero.eyebrow}
-          </motion.p>
+          </motion.p> */}
 
           <motion.h1
             initial={{ y: 20 }}

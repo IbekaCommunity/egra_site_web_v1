@@ -35,14 +35,21 @@ import { NAV_ITEMS, type NavTo } from "@/lib/nav.ts";
 import { site } from "@/lib/site.ts";
 import { cn } from "@/lib/utils.ts";
 
-const SCHOOL_ITEMS = [
-  { icon: Building2, key: "facilities", to: "/{-$locale}/ecole", hash: "installations", tone: "bg-secondary text-primary" },
-  { icon: Images, key: "gallery", to: "/{-$locale}/ecole", hash: "galerie", tone: "bg-accent/30 text-accent-foreground" },
-  { icon: ClipboardCheck, key: "admissions", to: "/{-$locale}/admissions", hash: undefined, tone: "bg-primary/10 text-primary" },
-  { icon: CreditCard, key: "fees", to: "/{-$locale}/fees", hash: undefined, tone: "bg-primary/10 text-primary" },
-  { icon: Newspaper, key:"news", to:"/{-$locale}/actualites", hash:undefined, tone:"bg-primary/10 text-primary"},
-] as const satisfies ReadonlyArray<{ key: "facilities" | "gallery" | "admissions" | "fees"; to: NavTo; hash: string | "news"; to:NavTo; hash:string | undefined; icon: typeof Building2; tone: string }>;
 
+
+const SCHOOL_ITEMS = [
+  { icon: Building2,       key: "facilities",  to: "/{-$locale}/ecole",       hash: "installations" },
+  { icon: Images,          key: "gallery",     to: "/{-$locale}/ecole",       hash: "galerie" },
+  { icon: ClipboardCheck,  key: "admissions",  to: "/{-$locale}/admissions",  hash: undefined },
+  { icon: CreditCard,      key: "fees",        to: "/{-$locale}/fees",        hash: undefined },
+  { icon: Newspaper,       key: "news",        to: "/{-$locale}/actualites",  hash: undefined },
+] as const satisfies ReadonlyArray<{
+  key: "facilities" | "gallery" | "admissions" | "fees" | "news";
+  to: NavTo;
+  hash: string | undefined;
+  icon: typeof Building2;
+  tone?: string;   // si tu veux garder tone
+}>;
 const linkBase =
   "relative py-2 text-sm font-semibold text-foreground/80 transition hover:text-primary cursor-pointer";
 const activeLink =
@@ -123,7 +130,8 @@ export default function SiteHeader() {
                 key={item.key}
                 to={item.to}
                 params={{ locale }}
-                activeOptions={{ exact: true }}
+                
+                // activeOptions={{ exact: true }}
                 className={linkBase}
                 activeProps={{ className: activeLink }}
               >

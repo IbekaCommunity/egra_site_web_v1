@@ -29,6 +29,7 @@ const applicationSchema = z.object({
   email: z.string().email('Email invalide'),
   phone: z.string().min(6, 'Téléphone requis'),
   position: z.string().min(1, 'Poste souhaité requis'),
+  jobNumber:z.string().min(1, 'Le num de l\'offre d\'emploi doit au moins avoir 8 caractères'),
   idType: z.enum(ID_TYPES, { message: 'Type de pièce d’identité requis' }),
   idNumber: z.string().min(4, 'Numéro de pièce requis'),
   profileFr: z.string().min(20, 'Résumé professionnel (FR) trop court (min. 20 caractères)'),
@@ -59,6 +60,7 @@ const submitApplication = createServerFn({ method: 'POST' })
       email: data.get('email') as string,
       phone: data.get('phone') as string,
       position: data.get('position') as string,
+      jobNumber:data.get('jobNumber') as string,
       idType: data.get('idType') as string,
       idNumber: data.get('idNumber') as string,
       profileFr: data.get('profileFr') as string,
@@ -81,6 +83,36 @@ const submitApplication = createServerFn({ method: 'POST' })
       photo: { name: photo.name, size: photo.size, type: photo.type },
     });
 
+
+
+
+
+
+    // let us try with the new mwthod 
+    const outbound = new FormData();
+outbound.append('cv', cv);
+if (coverLetter) outbound.append('coverLetter', coverLetter);
+outbound.append('photo', photo);
+Object.entries(parsed.data).forEach(([k, v]) => {
+  outbound.append(k, String(v));
+});
+
+const resd = await fetch(`http://localhost/mon-app/school_api/v.1/site-web/test.php`, {
+  method: 'POST',
+  body: JSON.stringify(outbound),
+  // DO NOT set Content-Type — the browser sets the multipart boundary
+});
+
+if (!resd.ok) {
+  const text = await resd.text().catch(() => '');
+  throw new Error(`Upload échoué (${resd.status}): ${text.slice(0, 200)}`);
+}
+
+const dat = await resd.json(); 
+  
+
+    console.log('Les donnee de retour server ',dat);
+
     return { ok: true };
   });
 
@@ -102,12 +134,19 @@ export const Route = createFileRoute('/{-$locale}/career')({
 
   
 
-  loader: async () => {
-    // const res = await fetch('http://localhost/mon-app/school_api/v.1/index.php');
-    // if (!res.ok) throw new Error('Erreur de chargement');
-    // const users: ApiResponse = await res.json();
-    return {openJobs: 12, closedJobs: 34 };
+  loader: async () => { 
+    const getJobs  = await fetch(`http://localhost/mon-app/school_api/v.1/site-web/jobs/jb.php`,{method:"GET"});
+    if(!getJobs.ok) return;
+    const dataJobs = await getJobs.json();
+    console.log(dataJobs.jobs);
+
+    const JOBS = dataJobs.jobs;
+    const openJobs = JOBS.filter((j) => j.status === 'open').length;
+    const closedJobs = JOBS.filter((j) => j.status === 'closed').length; 
+    return { dataJobs, openJobs, closedJobs };
   },
+
+  
   component: CareerPage,
 });
 
@@ -124,6 +163,9 @@ function CareerPage() {
   const t = useT().careerPage;
   const { openJobs, closedJobs } = Route.useLoaderData() as JobsStats; 
   // const {users} = Route.useLoaderData();// Remplacez 'any' par le type approprié si vous connaissez la structure des utilisateurs
+
+  const jobs = Route.useLoaderData();
+  console.log(jobs);
 
   // // on parse maintenant la liste des users
   // const user = users.data;
@@ -231,7 +273,7 @@ function CareerPage() {
                 <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500" />
               </span>
               <div>
-                <p className="text-xs text-emerald-700 dark:text-emerald-300">Offres en cours</p>
+                <p className="text-xs text-emerald-700 dark:text-emerald-300">{t.offers.openOffers} </p>
                 <p className="text-lg font-bold leading-none text-emerald-800 dark:text-emerald-200">
                   {openJobs}
                 </p>
@@ -242,14 +284,14 @@ function CareerPage() {
             <div className="flex items-center gap-2 rounded-xl bg-muted px-4 py-2">
               <span className="inline-flex h-3 w-3 rounded-full bg-muted-foreground/50" />
               <div>
-                <p className="text-xs text-muted-foreground">Offres terminées</p>
+                <p className="text-xs text-muted-foreground">{t.offers.closedOffers}</p>
                 <p className="text-lg font-bold leading-none text-foreground">{closedJobs}</p>
               </div>
             </div>
           </div>
 
           <Button asChild variant="outline" className="self-start sm:self-auto">
-            <Link to="/{-$locale}/jobs" params={{ locale: undefined }}>
+            <Link to="/{-$locale}/jobs" params={{ locale: 'en' }}>
               Voir toutes les offres d’emploi
               <span aria-hidden="true" className="ml-2">→</span>
             </Link>
@@ -261,10 +303,10 @@ function CareerPage() {
         {/* ---------- Colonne gauche : instructions ---------- */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-2xl border bg-card p-6 shadow-sm">
-            <h2 className="text-xl font-bold">Comment postuler</h2>
+            <h2 className="text-xl font-bold">{t.form.howtoapply.how}</h2>
             <ol className="mt-4 space-y-4 text-sm text-muted-foreground">
               {[
-                ['Renseignez vos coordonnées', 'nom complet, email valide et numéro de téléphone joignable.'],
+                [t.form.howtoapply.fillCredentials, t.form.howtoapply.credentialDetails],
                 ['Fournissez une pièce d’identité', 'carte d’électeur, passeport ou permis de conduire, avec son numéro.'],
                 ['Complétez votre profil', 'photo de profil et résumé professionnel en français et en anglais.'],
                 ['Joignez vos documents', 'CV obligatoire et, si possible, une lettre de motivation (PDF, max 5 Mo).'],
@@ -392,6 +434,12 @@ function CareerPage() {
               <div>
                 <label htmlFor="position" className="mb-1 block text-sm font-medium">{t.form.wizard.position} *</label>
                 <input id="position" name="position" className="w-full rounded-md border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring" placeholder="Ex. Enseignant de mathématiques" />
+              </div>
+
+              {/* pour le code de l'offre d'emploi */} 
+              <div>
+                <label htmlFor="jobNumber" className="mb-1 block text-sm font-medium">{t.form.wizard.jobNumber} *</label>
+                <input id="jobNumber" name="jobNumber" className="w-full rounded-md border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring" placeholder="Ex. EGRA-2026-003" />
               </div>
             </div>
 
